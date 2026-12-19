@@ -1,0 +1,234 @@
+(() => {
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  const langToggle = document.getElementById("lang-toggle");
+  const langLabel = document.getElementById("lang-label");
+  const langAlt = document.getElementById("lang-alt");
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  const copyBtn = document.getElementById("copy-email");
+  const copyLabel = document.getElementById("copy-label");
+  const yearEl = document.getElementById("year");
+
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Tema (default dark agar selaras dengan palet banner)
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    root.setAttribute("data-theme", savedTheme);
+  }
+
+  themeToggle?.addEventListener("click", () => {
+    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nextTheme);
+    localStorage.setItem("portfolio-theme", nextTheme);
+  });
+
+  // Kamus terjemahan ID / EN
+  const i18n = {
+    id: {
+      "nav.skills": "Keahlian",
+      "nav.projects": "Pengalaman & Proyek",
+      "nav.contact": "Kontak",
+      "hero.status": "TERSEDIA UNTUK FREELANCE & KOLABORASI",
+      "hero.value":
+        "Menyatukan AI, WhatsApp Business API, aplikasi web, dan infrastruktur server produksi menjadi satu sistem otomatis yang cepat, terukur, dan minim <em>human error</em>.",
+      "hero.ctaPrimary": "Hubungi Saya",
+      "hero.ctaSecondary": "Lihat Proyek",
+      "facts.focusLabel": "Fokus Utama",
+      "facts.stackLabel": "Stack Produksi",
+      "facts.locationLabel": "Domisili",
+      "portrait.role": "AI Workflow & Backend Developer",
+      "skills.kicker": "Keahlian",
+      "skills.title": "Kompetensi Teknis",
+      "skills.s1Llm": "Integrasi LLM API (Gemini, Groq / Llama)",
+      "projects.kicker": "Pengalaman & Karya",
+      "projects.title": "Proyek Terpilih",
+      "projects.shot1": "Portal Web & Lacak Aduan",
+      "projects.shot2": "Alur WhatsApp (LokaBot)",
+      "projects.demoBtn": "Kunjungi Demo",
+      "projects.problemLabel": "Masalah",
+      "projects.archLabel": "Arsitektur",
+      "projects.resultLabel": "Hasil",
+      "projects.p1Type": "Sistem Produksi • Layanan Publik",
+      "projects.p1Title":
+        "Sistem Pengaduan Kesejahteraan Sosial (Jangkau Samawa / LokaBot)",
+      "projects.p1Problem":
+        "Laporan warga masuk secara manual sehingga proses triase dan respons awal lambat.",
+      "projects.p1Arch":
+        "Integrasi WhatsApp Cloud API, orkestrasi n8n, LLM (Gemini & Groq), serta dashboard Laravel & MySQL.",
+      "projects.p1Result":
+        "Triase pengaduan dan respons awal berjalan otomatis 24/7 untuk Dinas Sosial Kab. Sumbawa.",
+      "projects.p2Type": "Inovasi Daerah • 2026",
+      "projects.p2Title": "Prototipe Inovasi Daerah Kabupaten Sumbawa Besar (2026)",
+      "projects.p2Problem":
+        "Alur layanan publik daerah masih terpecah di berbagai kanal tanpa integrasi terpusat.",
+      "projects.p2Arch":
+        "Arsitektur layanan publik terintegrasi WhatsApp dan otomasi <em>workflow</em> lintas instansi.",
+      "projects.p2Result":
+        "Dipresentasikan pada Lomba Inovasi Daerah Pemerintah Daerah Kabupaten Sumbawa Besar.",
+      "projects.p3Type": "Jaringan & IoT",
+      "projects.p3Title": "Simulasi Jaringan Enterprise & Monitoring IoT ESP32",
+      "projects.p3Problem":
+        "Kebutuhan segmentasi jaringan yang aman sekaligus pemantauan sensor lingkungan secara real-time.",
+      "projects.p3Arch":
+        "Topologi <em>enterprise</em> tiga lapis ber-<em>firewall</em> di Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) di Wokwi.",
+      "projects.p3Result":
+        "Simulasi lalu lintas jaringan terisolasi serta kendali aktuator otomatis berbasis pembacaan sensor.",
+      "contact.kicker": "Kontak",
+      "contact.title": "Terbuka untuk Diskusi & Kolaborasi",
+      "contact.desc":
+        "Butuh integrasi AI, otomasi WhatsApp & workflow, atau penyiapan server produksi? Mari diskusikan kebutuhan sistem Anda.",
+      "contact.waBtn": "Chat via WhatsApp",
+      "contact.copyBtn": "Salin Email",
+      "contact.copied": "Email Tersalin!",
+      "footer.rights": "Hak cipta dilindungi.",
+      "footer.top": "Kembali ke atas ↑"
+    },
+    en: {
+      "nav.skills": "Skills",
+      "nav.projects": "Experience & Projects",
+      "nav.contact": "Contact",
+      "hero.status": "AVAILABLE FOR FREELANCE & COLLABORATION",
+      "hero.value":
+        "Connecting AI, WhatsApp Business API, web applications, and production server infrastructure into one automated system that is fast, measurable, and minimizes <em>human error</em>.",
+      "hero.ctaPrimary": "Contact Me",
+      "hero.ctaSecondary": "View Projects",
+      "facts.focusLabel": "Core Focus",
+      "facts.stackLabel": "Production Stack",
+      "facts.locationLabel": "Location",
+      "portrait.role": "AI Workflow & Backend Developer",
+      "skills.kicker": "Skills",
+      "skills.title": "Technical Competencies",
+      "skills.s1Llm": "LLM API Integration (Gemini, Groq / Llama)",
+      "projects.kicker": "Experience & Work",
+      "projects.title": "Selected Projects",
+      "projects.shot1": "Web Portal & Ticket Tracking",
+      "projects.shot2": "WhatsApp Flow (LokaBot)",
+      "projects.demoBtn": "Visit Demo",
+      "projects.problemLabel": "Problem",
+      "projects.archLabel": "Architecture",
+      "projects.resultLabel": "Outcome",
+      "projects.p1Type": "Production System • Public Service",
+      "projects.p1Title":
+        "Social Welfare Complaint System (Jangkau Samawa / LokaBot)",
+      "projects.p1Problem":
+        "Citizen reports arrived manually, causing slow triage and delayed initial responses.",
+      "projects.p1Arch":
+        "WhatsApp Cloud API integration, n8n orchestration, LLMs (Gemini & Groq), and a Laravel + MySQL dashboard.",
+      "projects.p1Result":
+        "Automated 24/7 complaint triage and initial responses for Dinas Sosial Kabupaten Sumbawa.",
+      "projects.p2Type": "Regional Innovation • 2026",
+      "projects.p2Title": "Sumbawa Besar Regional Innovation Prototype (2026)",
+      "projects.p2Problem":
+        "Public service workflows were fragmented across disconnected channels without central integration.",
+      "projects.p2Arch":
+        "WhatsApp-integrated public service architecture with cross-agency <em>workflow</em> automation.",
+      "projects.p2Result":
+        "Presented at the Sumbawa Besar Regional Government Innovation Competition.",
+      "projects.p3Type": "Networking & IoT",
+      "projects.p3Title": "Enterprise Network Simulation & ESP32 IoT Monitoring",
+      "projects.p3Problem":
+        "Needed secure network segmentation alongside real-time environmental sensor monitoring.",
+      "projects.p3Arch":
+        "Three-tier <em>enterprise</em> topology with layered <em>firewalls</em> in Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) in Wokwi.",
+      "projects.p3Result":
+        "Isolated network traffic simulation with automated actuator control driven by sensor readings.",
+      "contact.kicker": "Contact",
+      "contact.title": "Open for Discussion & Collaboration",
+      "contact.desc":
+        "Need AI integration, WhatsApp & workflow automation, or production server provisioning? Let's discuss your system needs.",
+      "contact.waBtn": "Chat via WhatsApp",
+      "contact.copyBtn": "Copy Email",
+      "contact.copied": "Email Copied!",
+      "footer.rights": "All rights reserved.",
+      "footer.top": "Back to top ↑"
+    }
+  };
+
+  let currentLang = localStorage.getItem("portfolio-lang") === "en" ? "en" : "id";
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    root.setAttribute("lang", lang);
+    const dict = i18n[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (key && dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    if (langLabel && langAlt) {
+      langLabel.textContent = lang === "id" ? "ID" : "EN";
+      langAlt.textContent = lang === "id" ? "EN" : "ID";
+    }
+  }
+
+  applyLanguage(currentLang);
+
+  langToggle?.addEventListener("click", () => {
+    const nextLang = currentLang === "id" ? "en" : "id";
+    localStorage.setItem("portfolio-lang", nextLang);
+    applyLanguage(nextLang);
+  });
+
+  // Menu mobile
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = navLinks?.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+
+  navLinks?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("is-open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Salin email ke clipboard
+  copyBtn?.addEventListener("click", async () => {
+    const email = copyBtn.getAttribute("data-email");
+    if (!email || !copyLabel) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyLabel.textContent = i18n[currentLang]["contact.copied"];
+    } catch {
+      copyLabel.textContent = "Error";
+    }
+
+    setTimeout(() => {
+      copyLabel.textContent = i18n[currentLang]["contact.copyBtn"];
+    }, 1800);
+  });
+
+  // Animasi muncul saat scroll
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && reveals.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+})();
