@@ -32,9 +32,9 @@
       "nav.skills": "Keahlian",
       "nav.projects": "Pengalaman & Proyek",
       "nav.contact": "Kontak",
-      "hero.status": "TERSEDIA UNTUK FREELANCE & KOLABORASI",
+      "hero.status": "Tersedia untuk freelance & kolaborasi",
       "hero.value":
-        "Menyatukan AI, WhatsApp Business API, aplikasi web, dan infrastruktur server produksi menjadi satu sistem otomatis yang cepat, terukur, dan minim <em>human error</em>.",
+        "Menyatukan AI, WhatsApp Business API, aplikasi web, dan infrastruktur server produksi menjadi satu sistem otomatis yang cepat, terukur, dan minim human error.",
       "hero.ctaPrimary": "Hubungi Saya",
       "hero.ctaSecondary": "Lihat Proyek",
       "facts.focusLabel": "Fokus Utama",
@@ -48,6 +48,7 @@
       "projects.title": "Proyek Terpilih",
       "projects.shot1": "Portal Web & Lacak Aduan",
       "projects.shot2": "Alur WhatsApp (LokaBot)",
+      "projects.galleryCount": "2 gambar",
       "projects.demoBtn": "Kunjungi Demo",
       "projects.problemLabel": "Masalah",
       "projects.archLabel": "Arsitektur",
@@ -66,7 +67,7 @@
       "projects.p2Problem":
         "Alur layanan publik daerah masih terpecah di berbagai kanal tanpa integrasi terpusat.",
       "projects.p2Arch":
-        "Arsitektur layanan publik terintegrasi WhatsApp dan otomasi <em>workflow</em> lintas instansi.",
+        "Arsitektur layanan publik terintegrasi WhatsApp dan otomasi workflow lintas instansi.",
       "projects.p2Result":
         "Dipresentasikan pada Lomba Inovasi Daerah Pemerintah Daerah Kabupaten Sumbawa Besar.",
       "projects.p3Type": "Jaringan & IoT",
@@ -74,7 +75,7 @@
       "projects.p3Problem":
         "Kebutuhan segmentasi jaringan yang aman sekaligus pemantauan sensor lingkungan secara real-time.",
       "projects.p3Arch":
-        "Topologi <em>enterprise</em> tiga lapis ber-<em>firewall</em> di Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) di Wokwi.",
+        "Topologi enterprise tiga lapis ber-firewall di Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) di Wokwi.",
       "projects.p3Result":
         "Simulasi lalu lintas jaringan terisolasi serta kendali aktuator otomatis berbasis pembacaan sensor.",
       "contact.kicker": "Kontak",
@@ -83,7 +84,7 @@
         "Butuh integrasi AI, otomasi WhatsApp & workflow, atau penyiapan server produksi? Mari diskusikan kebutuhan sistem Anda.",
       "contact.waBtn": "Chat via WhatsApp",
       "contact.copyBtn": "Salin Email",
-      "contact.copied": "Email Tersalin!",
+      "contact.copied": "Email Tersalin",
       "footer.rights": "Hak cipta dilindungi.",
       "footer.top": "Kembali ke atas ↑"
     },
@@ -91,9 +92,9 @@
       "nav.skills": "Skills",
       "nav.projects": "Experience & Projects",
       "nav.contact": "Contact",
-      "hero.status": "AVAILABLE FOR FREELANCE & COLLABORATION",
+      "hero.status": "Available for freelance & collaboration",
       "hero.value":
-        "Connecting AI, WhatsApp Business API, web applications, and production server infrastructure into one automated system that is fast, measurable, and minimizes <em>human error</em>.",
+        "Connecting AI, WhatsApp Business API, web applications, and production server infrastructure into one automated system that is fast, measurable, and minimizes human error.",
       "hero.ctaPrimary": "Contact Me",
       "hero.ctaSecondary": "View Projects",
       "facts.focusLabel": "Core Focus",
@@ -107,6 +108,7 @@
       "projects.title": "Selected Projects",
       "projects.shot1": "Web Portal & Ticket Tracking",
       "projects.shot2": "WhatsApp Flow (LokaBot)",
+      "projects.galleryCount": "2 images",
       "projects.demoBtn": "Visit Demo",
       "projects.problemLabel": "Problem",
       "projects.archLabel": "Architecture",
@@ -125,7 +127,7 @@
       "projects.p2Problem":
         "Public service workflows were fragmented across disconnected channels without central integration.",
       "projects.p2Arch":
-        "WhatsApp-integrated public service architecture with cross-agency <em>workflow</em> automation.",
+        "WhatsApp-integrated public service architecture with cross-agency workflow automation.",
       "projects.p2Result":
         "Presented at the Sumbawa Besar Regional Government Innovation Competition.",
       "projects.p3Type": "Networking & IoT",
@@ -133,7 +135,7 @@
       "projects.p3Problem":
         "Needed secure network segmentation alongside real-time environmental sensor monitoring.",
       "projects.p3Arch":
-        "Three-tier <em>enterprise</em> topology with layered <em>firewalls</em> in Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) in Wokwi.",
+        "Three-tier enterprise topology with layered firewalls in Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) in Wokwi.",
       "projects.p3Result":
         "Isolated network traffic simulation with automated actuator control driven by sensor readings.",
       "contact.kicker": "Contact",
@@ -142,7 +144,7 @@
         "Need AI integration, WhatsApp & workflow automation, or production server provisioning? Let's discuss your system needs.",
       "contact.waBtn": "Chat via WhatsApp",
       "contact.copyBtn": "Copy Email",
-      "contact.copied": "Email Copied!",
+      "contact.copied": "Email Copied",
       "footer.rights": "All rights reserved.",
       "footer.top": "Back to top ↑"
     }
@@ -211,6 +213,93 @@
     setTimeout(() => {
       copyLabel.textContent = i18n[currentLang]["contact.copyBtn"];
     }, 1800);
+  });
+
+  // Galeri lightbox proyek
+  const galleryItems = [
+    {
+      src: "assets/jks.png",
+      alt: "Tampilan Portal Web Jangkau Samawa Dinas Sosial Kabupaten Sumbawa",
+      captionKey: "projects.shot1"
+    },
+    {
+      src: "assets/jks2.png",
+      alt: "Alur 3 Langkah Lapor via WhatsApp LokaBot Dinsos Sumbawa",
+      captionKey: "projects.shot2"
+    }
+  ];
+
+  const lightbox = document.getElementById("project-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxThumbs = document.getElementById("lightbox-thumbs");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  let activeIndex = 0;
+
+  function renderLightbox(index) {
+    if (!lightbox || !lightboxImg || !lightboxCaption || !lightboxCounter) return;
+    activeIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[activeIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxCaption.textContent = i18n[currentLang][item.captionKey] || "";
+    lightboxCounter.textContent = `${activeIndex + 1} / ${galleryItems.length}`;
+
+    lightboxThumbs?.querySelectorAll(".lightbox-thumb").forEach((btn, idx) => {
+      btn.classList.toggle("is-active", idx === activeIndex);
+    });
+  }
+
+  function openLightbox(startIndex = 0) {
+    if (!lightbox) return;
+    if (lightboxThumbs && lightboxThumbs.children.length === 0) {
+      galleryItems.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lightbox-thumb";
+        btn.setAttribute("aria-label", `Gambar ${idx + 1}`);
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.alt;
+        btn.appendChild(img);
+        btn.addEventListener("click", () => renderLightbox(idx));
+        lightboxThumbs.appendChild(btn);
+      });
+    }
+    renderLightbox(startIndex);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    lightboxClose?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-gallery-open]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const idx = Number(trigger.getAttribute("data-gallery-open")) || 0;
+      openLightbox(idx);
+    });
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
+  lightboxPrev?.addEventListener("click", () => renderLightbox(activeIndex - 1));
+  lightboxNext?.addEventListener("click", () => renderLightbox(activeIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") renderLightbox(activeIndex - 1);
+    if (e.key === "ArrowRight") renderLightbox(activeIndex + 1);
   });
 
   // Animasi muncul saat scroll
