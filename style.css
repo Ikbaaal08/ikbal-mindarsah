@@ -213,7 +213,7 @@ a {
   align-items: center;
   background-image: url("assets/banner.jpg");
   background-size: cover;
-  background-position: center 65%;
+  background-position: center 45%;
   border-bottom: 1px solid var(--border);
 }
 
@@ -223,15 +223,15 @@ a {
   background:
     linear-gradient(
       95deg,
-      rgba(11, 13, 20, 0.92) 0%,
-      rgba(11, 13, 20, 0.78) 55%,
-      rgba(11, 13, 20, 0.56) 100%
+      rgba(11, 13, 20, 0.74) 0%,
+      rgba(11, 13, 20, 0.38) 52%,
+      rgba(11, 13, 20, 0.12) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(11, 13, 20, 0.32) 0%,
-      rgba(11, 13, 20, 0.12) 60%,
-      var(--bg) 100%
+      rgba(11, 13, 20, 0.18) 0%,
+      transparent 55%,
+      rgba(11, 13, 20, 0.75) 100%
     );
 }
 
@@ -239,15 +239,15 @@ a {
   background:
     linear-gradient(
       95deg,
-      rgba(11, 13, 20, 0.9) 0%,
-      rgba(11, 13, 20, 0.76) 55%,
-      rgba(11, 13, 20, 0.54) 100%
+      rgba(11, 13, 20, 0.74) 0%,
+      rgba(11, 13, 20, 0.38) 52%,
+      rgba(11, 13, 20, 0.12) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(11, 13, 20, 0.28) 0%,
-      rgba(11, 13, 20, 0.18) 70%,
-      rgba(11, 13, 20, 0.72) 100%
+      rgba(11, 13, 20, 0.18) 0%,
+      transparent 60%,
+      rgba(11, 13, 20, 0.65) 100%
     );
 }
 
@@ -700,6 +700,137 @@ a {
   color: var(--text-muted);
 }
 
+/* History: Education & Internship */
+.history-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 16px;
+}
+
+.history-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color 160ms var(--ease);
+}
+
+.history-card:hover {
+  border-color: var(--border-strong);
+}
+
+.history-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.history-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.history-item:last-child {
+  padding-bottom: 0;
+}
+
+.history-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.history-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.intern-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intern-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.intern-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.intern-logo {
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.intern-logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.history-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-meta strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.history-meta span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
 /* Contact CTA Banner */
 .cta-banner {
   display: flex;
@@ -986,7 +1117,8 @@ a {
     transform: none;
   }
 
-  .bento-skills {
+  .bento-skills,
+  .history-grid {
     grid-template-columns: 1fr;
   }
 

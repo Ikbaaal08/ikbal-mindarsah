@@ -31,6 +31,7 @@
     id: {
       "nav.skills": "Keahlian",
       "nav.projects": "Pengalaman & Proyek",
+      "nav.history": "Pendidikan & Magang",
       "nav.contact": "Kontak",
       "hero.status": "Tersedia untuk freelance & kolaborasi",
       "hero.value":
@@ -78,6 +79,17 @@
         "Topologi enterprise tiga lapis ber-firewall di Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) di Wokwi.",
       "projects.p3Result":
         "Simulasi lalu lintas jaringan terisolasi serta kendali aktuator otomatis berbasis pembacaan sensor.",
+      "history.kicker": "Latar Belakang",
+      "history.title": "Pendidikan & Magang",
+      "history.eduTitle": "Riwayat Pendidikan",
+      "history.utsDesc": "Mahasiswa • 2023 – Sekarang",
+      "history.smaDesc": "Sekolah Menengah Atas • 2020 – 2023",
+      "history.internTitle": "Pengalaman Magang",
+      "history.internMeta": "PT Digital Intelegensi Nusantara • Oktober 2025 – Januari 2026",
+      "history.intern1": "Pengujian fungsional dan pelacakan bug sebelum rilis",
+      "history.intern2": "Perbaikan error ringan dan kolaborasi kode via GitLab",
+      "history.intern3": "Konfigurasi dasar server untuk lingkungan staging dan operasional",
+      "history.intern4": "Sosialisasi dan pendampingan teknis sistem di berbagai desa",
       "contact.kicker": "Kontak",
       "contact.title": "Terbuka untuk Diskusi & Kolaborasi",
       "contact.desc":
@@ -91,6 +103,7 @@
     en: {
       "nav.skills": "Skills",
       "nav.projects": "Experience & Projects",
+      "nav.history": "Education & Internship",
       "nav.contact": "Contact",
       "hero.status": "Available for freelance & collaboration",
       "hero.value":
@@ -138,6 +151,17 @@
         "Three-tier enterprise topology with layered firewalls in Cisco Packet Tracer & ESP32 (DHT22, LDR, LCD1602, relay, buzzer) in Wokwi.",
       "projects.p3Result":
         "Isolated network traffic simulation with automated actuator control driven by sensor readings.",
+      "history.kicker": "Background",
+      "history.title": "Education & Internship",
+      "history.eduTitle": "Education",
+      "history.utsDesc": "Undergraduate Student • 2023 – Present",
+      "history.smaDesc": "Senior High School • 2020 – 2023",
+      "history.internTitle": "Internship Experience",
+      "history.internMeta": "PT Digital Intelegensi Nusantara • October 2025 – January 2026",
+      "history.intern1": "Functional testing and pre-release bug tracking",
+      "history.intern2": "Minor bug fixes and repository collaboration via GitLab",
+      "history.intern3": "Basic server setup for staging and production operations",
+      "history.intern4": "System outreach and technical onboarding across local villages",
       "contact.kicker": "Contact",
       "contact.title": "Open for Discussion & Collaboration",
       "contact.desc":
